@@ -1,0 +1,4 @@
+# Copy to admin/.dev.vars for local testing (npm run preview makes one for you).
+# On Cloudflare, set ADMIN_PASSWORD as a secret on the dumpster-price-admin Worker; never set LOCAL_PREVIEW there.
+ADMIN_PASSWORD="at-least-12-characters"
+LOCAL_PREVIEW="1"

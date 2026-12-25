@@ -1,0 +1,10 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import BlogList from '../../components/BlogList.astro';
+import { getPosts, site } from '../../lib/site';
+const posts = await getPosts();
+---
+
+<BlogLayout title={`Blog – ${site.shortName}`} description={`Articles about dumpster rental and junk removal from ${site.name}. Call ${site.phone}.`} heading="Blog">
+  <BlogList posts={posts} />
+</BlogLayout>

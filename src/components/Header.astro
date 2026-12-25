@@ -1,0 +1,83 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { site, tel, image } from '../lib/site';
+
+/** `sticky`: slides back in after scrolling (home and blog). City pages use the sticky CityNav instead. */
+interface Props { sticky?: boolean }
+const { sticky = false } = Astro.props;
+---
+
+<header class:list={['header', { 'header--city': !sticky }]} data-sticky={sticky ? '' : undefined}>
+  <div class="header__bar">
+    <div class="header__inner">
+      <a class="header__name" href="/">{site.name}</a>
+      <div class="header__right">
+        <div class="header__group">
+          <a class="header__phone" href={tel}><Icon name="phone" size="20px" />{site.phone}</a>
+          <Image class="header__cards" src={image(site.images.cards.file)} alt={site.images.cards.alt} width={231} loading="eager" />
+        </div>
+        <div class="header__group header__group--links">
+          <a class="header__facebook" href={site.facebook} target="_blank" rel="noopener" aria-label="Facebook"><span><Icon name="facebook" size="20px" /></span></a>
+          <a class="header__blog" href="/blog/">Our Blog</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .header__bar { background: var(--brand); color: #fff; }
+  .header a { color: #fff; }
+  .header__inner { max-width: 1190px; margin: 0 auto; padding: 15px var(--gutter); display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .header__name { font: 600 1.4rem/1.2 var(--font-heading); text-transform: uppercase; }
+  .header__right { display: flex; align-items: center; gap: 20px; }
+  .header__group { display: flex; align-items: center; gap: 5px; }
+  .header__group--links { gap: 8px; }
+  .header__phone { display: flex; align-items: center; gap: 8px; font-size: 1.22rem; font-weight: 500; white-space: nowrap; }
+  .header__cards { width: 140px; }
+  .header__facebook { display: block; padding: 0.2rem; background: #fff; }
+  .header__facebook span { display: block; padding: 8px; border-radius: 50%; background: var(--brand); }
+  .header__blog { font-size: 1.22rem; font-weight: 500; text-transform: uppercase; white-space: nowrap; }
+
+  .header--city .header__inner { padding-top: 0.7rem; padding-bottom: 0.7rem; }
+  .header--city .header__group { gap: 10px; }
+
+  .header.is-stuck .header__bar { position: fixed; inset: 0 0 auto; z-index: 50; animation: slide-in 0.3s ease-in-out; }
+  @keyframes slide-in { from { transform: translateY(-100%); opacity: 0; } }
+
+  @media (max-width: 1119px) { .header:not(.header--city) .header__inner { flex-direction: column; } }
+  @media (max-width: 1023px) {
+    .header--city .header__inner { flex-direction: column; gap: 0; }
+    .header__name { font-size: 1.1rem; margin-bottom: 15px; }
+    .header__phone, .header__blog { font-size: 1.1rem; }
+  }
+  @media (max-width: 767px) {
+    .header__name { text-align: center; }
+    .header__right { justify-content: center; gap: 10px; }
+    .header__cards { width: 100px; }
+    .header__facebook :global(.icon) { width: 15px; height: 15px; }
+    .header.is-stuck .header__bar { position: static; animation: none; }
+  }
+  @media (max-width: 479px) {
+    .header__inner { gap: 5px; }
+    .header__name { margin-bottom: 5px; }
+    .header__right { width: 100%; flex-direction: column; }
+    .header__group { width: 100%; justify-content: center; }
+    .header__group--links { gap: 20px; }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('.header[data-sticky]');
+  if (header) {
+    const update = () => {
+      const stuck = window.scrollY > 110;
+      if (stuck === header.classList.contains('is-stuck')) return;
+      header.style.minHeight = stuck ? `${header.offsetHeight}px` : ''; // keeps the page from jumping
+      header.classList.toggle('is-stuck', stuck);
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  }
+</script>

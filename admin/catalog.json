@@ -1,0 +1,578 @@
+[
+ {
+  "key": "bettendorf",
+  "name": "Large Dumpster Rental Bettendorf",
+  "domain": "dumpsterrentalbettendorfiowa.com",
+  "port": 4501,
+  "waste": true,
+  "cities": [
+   {
+    "slug": "bettendorf-iowa",
+    "label": "Bettendorf"
+   },
+   {
+    "slug": "clinton-iowa",
+    "label": "Clinton"
+   },
+   {
+    "slug": "coal-valley-illinois",
+    "label": "Coal Valley"
+   },
+   {
+    "slug": "davenport-iowa",
+    "label": "Davenport"
+   },
+   {
+    "slug": "east-moline-illinois",
+    "label": "East Moline"
+   },
+   {
+    "slug": "geneseo-illinois",
+    "label": "Geneseo"
+   },
+   {
+    "slug": "milan-illinois",
+    "label": "Milan"
+   },
+   {
+    "slug": "moline-illinois",
+    "label": "Moline"
+   },
+   {
+    "slug": "muscatine-iowa",
+    "label": "Muscatine"
+   },
+   {
+    "slug": "rock-island-illinois",
+    "label": "Rock Island"
+   },
+   {
+    "slug": "silvis-illinois",
+    "label": "Silvis"
+   },
+   {
+    "slug": "other-cities",
+    "label": "Other Cities"
+   }
+  ]
+ },
+ {
+  "key": "davenport",
+  "name": "Large Dumpster Rental Davenport",
+  "domain": "dumpsterrentaldavenportiowa.com",
+  "port": 4502,
+  "waste": true,
+  "cities": [
+   {
+    "slug": "bettendorf-iowa",
+    "label": "Bettendorf"
+   },
+   {
+    "slug": "bluegrass-iowa",
+    "label": "Blue Grass"
+   },
+   {
+    "slug": "buffalo-iowa",
+    "label": "Buffalo"
+   },
+   {
+    "slug": "clinton-iowa",
+    "label": "Clinton"
+   },
+   {
+    "slug": "davenport-iowa",
+    "label": "Davenport"
+   },
+   {
+    "slug": "dewitt-iowa",
+    "label": "DeWitt"
+   },
+   {
+    "slug": "east-moline-illinois",
+    "label": "East Moline"
+   },
+   {
+    "slug": "leclaire-iowa",
+    "label": "Le Claire"
+   },
+   {
+    "slug": "milan-illinois",
+    "label": "Milan"
+   },
+   {
+    "slug": "moline-illinois",
+    "label": "Moline"
+   },
+   {
+    "slug": "muscatine-iowa",
+    "label": "Muscatine"
+   },
+   {
+    "slug": "princeton-iowa",
+    "label": "Princeton"
+   },
+   {
+    "slug": "silvis-illinois",
+    "label": "Silvis"
+   },
+   {
+    "slug": "other-cities",
+    "label": "Other Cities"
+   }
+  ]
+ },
+ {
+  "key": "rockisland",
+  "name": "Large Dumpster Rental Rock Island",
+  "domain": "largedumpsterrentalrockisland.com",
+  "port": 4503,
+  "waste": true,
+  "cities": [
+   {
+    "slug": "bettendorf-iowa",
+    "label": "Bettendorf"
+   },
+   {
+    "slug": "clinton-iowa",
+    "label": "Clinton"
+   },
+   {
+    "slug": "coal-valley-il",
+    "label": "Coal Valley"
+   },
+   {
+    "slug": "davenport-iowa",
+    "label": "Davenport"
+   },
+   {
+    "slug": "dewitt-iowa",
+    "label": "DeWitt"
+   },
+   {
+    "slug": "east-moline-illinois",
+    "label": "East Moline"
+   },
+   {
+    "slug": "geneseo-illinois",
+    "label": "Geneseo"
+   },
+   {
+    "slug": "leclaire-iowa",
+    "label": "LeClaire"
+   },
+   {
+    "slug": "milan-illinois",
+    "label": "Milan"
+   },
+   {
+    "slug": "moline-illinois",
+    "label": "Moline"
+   },
+   {
+    "slug": "muscatine-iowa",
+    "label": "Muscatine"
+   },
+   {
+    "slug": "rock-island-illinois",
+    "label": "Rock Island"
+   },
+   {
+    "slug": "silvis-illinois",
+    "label": "Silvis"
+   },
+   {
+    "slug": "other-cities",
+    "label": "Other Cities"
+   }
+  ]
+ },
+ {
+  "key": "moline",
+  "name": "Large Dumpster Rentals Moline",
+  "domain": "dumpsterrentalmoline.com",
+  "port": 4504,
+  "waste": true,
+  "cities": [
+   {
+    "slug": "aledo-il",
+    "label": "Aledo"
+   },
+   {
+    "slug": "bettendorf-iowa",
+    "label": "Bettendorf"
+   },
+   {
+    "slug": "colona-il",
+    "label": "Colona"
+   },
+   {
+    "slug": "cordova-il",
+    "label": "Cordova"
+   },
+   {
+    "slug": "cordova-il-2",
+    "label": "Davenport"
+   },
+   {
+    "slug": "hampton-il",
+    "label": "Hampton"
+   },
+   {
+    "slug": "milan-illinois",
+    "label": "Milan"
+   },
+   {
+    "slug": "moline-illinois",
+    "label": "Moline"
+   },
+   {
+    "slug": "port-byron-il",
+    "label": "Port Byron"
+   },
+   {
+    "slug": "rapids-city-il",
+    "label": "Rapids City"
+   },
+   {
+    "slug": "reynolds-il",
+    "label": "Reynolds"
+   },
+   {
+    "slug": "rock-island-illinois",
+    "label": "Rock Island"
+   },
+   {
+    "slug": "silvis-illinois",
+    "label": "Silvis"
+   },
+   {
+    "slug": "other-cities",
+    "label": "Other Cities"
+   }
+  ]
+ },
+ {
+  "key": "eldridge",
+  "name": "Cheap Dumpster Rental Eldridge",
+  "domain": "dumpsterrentaleldridgeia.com",
+  "port": 4505,
+  "waste": false,
+  "cities": [
+   {
+    "slug": "bettendorf-iowa",
+    "label": "Bettendorf"
+   },
+   {
+    "slug": "calamus-iowa",
+    "label": "Calamus"
+   },
+   {
+    "slug": "comanche-iowa",
+    "label": "Camanche"
+   },
+   {
+    "slug": "charlotte-iowa",
+    "label": "Charlotte"
+   },
+   {
+    "slug": "clarence-iowa",
+    "label": "Clarence"
+   },
+   {
+    "slug": "clinton-iowa",
+    "label": "Clinton"
+   },
+   {
+    "slug": "delmar-iowa",
+    "label": "Delmar"
+   },
+   {
+    "slug": "dewitt-iowa",
+    "label": "DeWitt"
+   },
+   {
+    "slug": "eldridge-iowa",
+    "label": "Eldridge"
+   },
+   {
+    "slug": "goose-lake-iowa",
+    "label": "Goose Lake"
+   },
+   {
+    "slug": "grand-mound-iowa",
+    "label": "Grand Mound"
+   },
+   {
+    "slug": "le-claire-iowa",
+    "label": "Le Claire"
+   },
+   {
+    "slug": "long-grove-iowa",
+    "label": "Long Grove"
+   },
+   {
+    "slug": "lost-nation-iowa",
+    "label": "Lost Nation"
+   },
+   {
+    "slug": "low-moor-iowa",
+    "label": "Low Moor"
+   },
+   {
+    "slug": "lowden-iowa",
+    "label": "Lowden"
+   },
+   {
+    "slug": "maquoketa-iowa",
+    "label": "Maquoketa"
+   },
+   {
+    "slug": "mccausland-iowa",
+    "label": "McCausland"
+   },
+   {
+    "slug": "parkview-iowa",
+    "label": "Park View"
+   },
+   {
+    "slug": "pleasant-valley-iowa",
+    "label": "Pleasant Valley"
+   },
+   {
+    "slug": "princeton-iowa",
+    "label": "Princeton"
+   },
+   {
+    "slug": "tipton-iowa",
+    "label": "Tipton"
+   },
+   {
+    "slug": "welton-iowa",
+    "label": "Welton"
+   },
+   {
+    "slug": "wheatland-iowa",
+    "label": "Wheatland"
+   },
+   {
+    "slug": "other-cities",
+    "label": "Other Cities"
+   }
+  ]
+ },
+ {
+  "key": "silvis",
+  "name": "Dumpster Rental Prices Silvis, IL",
+  "domain": "dumpsterrentalsilvisil.com",
+  "port": 4506,
+  "waste": false,
+  "cities": [
+   {
+    "slug": "albany-il",
+    "label": "Albany"
+   },
+   {
+    "slug": "alpha-il",
+    "label": "Alpha"
+   },
+   {
+    "slug": "barstow-il",
+    "label": "Barstow"
+   },
+   {
+    "slug": "cambridge-il",
+    "label": "Cambridge"
+   },
+   {
+    "slug": "carbon-cliff-il",
+    "label": "Carbon Cliff"
+   },
+   {
+    "slug": "colona-il",
+    "label": "Colona"
+   },
+   {
+    "slug": "cordova-il",
+    "label": "Cordova"
+   },
+   {
+    "slug": "east-moline-il",
+    "label": "East Moline"
+   },
+   {
+    "slug": "hampton-il",
+    "label": "Hampton"
+   },
+   {
+    "slug": "new-windsor-il",
+    "label": "New Windsor"
+   },
+   {
+    "slug": "orion-il",
+    "label": "Orion"
+   },
+   {
+    "slug": "port-byron-il",
+    "label": "Port Byron"
+   },
+   {
+    "slug": "rapids-city-il",
+    "label": "Rapids City"
+   },
+   {
+    "slug": "silvis-il",
+    "label": "Silvis"
+   },
+   {
+    "slug": "woodhull-il",
+    "label": "Woodhull"
+   },
+   {
+    "slug": "other-cities",
+    "label": "Other Cities"
+   }
+  ]
+ },
+ {
+  "key": "milan",
+  "name": "Dumpster Rental Sizes Milan, IL",
+  "domain": "dumpsterrentalmilanil.com",
+  "port": 4507,
+  "waste": false,
+  "cities": [
+   {
+    "slug": "aledo-il",
+    "label": "Aledo"
+   },
+   {
+    "slug": "andover-il",
+    "label": "Andover"
+   },
+   {
+    "slug": "andalusia-il",
+    "label": "Andalusia"
+   },
+   {
+    "slug": "coal-valley-il",
+    "label": "Coal Valley"
+   },
+   {
+    "slug": "edgington-il",
+    "label": "Edgington"
+   },
+   {
+    "slug": "galesburg-il",
+    "label": "Galesburg"
+   },
+   {
+    "slug": "matherville-il",
+    "label": "Matherville"
+   },
+   {
+    "slug": "milan-il",
+    "label": "Milan"
+   },
+   {
+    "slug": "moline-il",
+    "label": "Moline"
+   },
+   {
+    "slug": "reynolds-il",
+    "label": "Reynolds"
+   },
+   {
+    "slug": "rock-island-il",
+    "label": "Rock Island"
+   },
+   {
+    "slug": "sherrard-il",
+    "label": "Sherrard"
+   },
+   {
+    "slug": "taylor-ridge-il",
+    "label": "Taylor Ridge"
+   },
+   {
+    "slug": "viola-il",
+    "label": "Viola"
+   },
+   {
+    "slug": "other-cities",
+    "label": "Other Cities"
+   }
+  ]
+ },
+ {
+  "key": "walcott",
+  "name": "Dumpster Rental Near Walcott, IA",
+  "domain": "dumpsterrentalwalcottia.com",
+  "port": 4508,
+  "waste": false,
+  "cities": [
+   {
+    "slug": "bennet-iowa",
+    "label": "Bennett"
+   },
+   {
+    "slug": "bluegrass-iowa",
+    "label": "Blue Grass"
+   },
+   {
+    "slug": "buffalo-iowa",
+    "label": "Buffalo"
+   },
+   {
+    "slug": "davenport-iowa",
+    "label": "Davenport"
+   },
+   {
+    "slug": "dixon-iowa",
+    "label": "Dixon"
+   },
+   {
+    "slug": "donahue-iowa",
+    "label": "Donahue"
+   },
+   {
+    "slug": "durant-iowa",
+    "label": "Durant"
+   },
+   {
+    "slug": "maysville-iowa",
+    "label": "Maysville"
+   },
+   {
+    "slug": "muscatine-iowa",
+    "label": "Muscatine"
+   },
+   {
+    "slug": "nichols-iowa",
+    "label": "Nichols"
+   },
+   {
+    "slug": "stockton-iowa",
+    "label": "Stockton"
+   },
+   {
+    "slug": "walcott-iowa",
+    "label": "Walcott"
+   },
+   {
+    "slug": "west-branch-iowa",
+    "label": "West Branch"
+   },
+   {
+    "slug": "west-liberty-iowa",
+    "label": "West Liberty"
+   },
+   {
+    "slug": "wilton-iowa",
+    "label": "Wilton"
+   },
+   {
+    "slug": "other-cities",
+    "label": "Other Cities"
+   }
+  ]
+ }
+]

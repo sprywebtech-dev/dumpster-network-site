@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import { site, image, price } from '../lib/site';
+const { city } = Astro.props as { city: string };
+const rows = [
+  ['Haul Rate:', 'haul'],
+  ['Daily Rental:', 'daily'],
+  ['Tonnage Fee:', 'tonnage'],
+];
+---
+
+<section class="section" id="dumpster-rental">
+  <div class="wrap">
+    <h2 class="section-title">Dumpster Rental</h2>
+    {
+      site.dumpsters.map((box) => (
+        <div class="box">
+          <div class="box__side">
+            <h3 class="box__title">{box.heading}</h3>
+            <p class="box__size">{box.dimensions}</p>
+            <Image class="box__photo" src={image(box.image.file)} alt={box.image.alt} width={768} />
+          </div>
+          <dl class="box__side box__prices">
+            {rows.map(([label, field]) => (
+              <div>
+                <dt>{label}</dt>
+                <dd data-price={`${field}_${box.size}`}>{price(city, `${field}_${box.size}`)}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .box { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 50px; margin-bottom: 40px; padding-bottom: 40px; border-bottom: 2px solid var(--brand); }
+  .box__side { padding: 20px; }
+  .box__title { margin: 0 0 5px; font-size: 1.2rem; font-weight: 800; }
+  .box__size { margin: 0 0 20px; font-family: var(--font-heading); }
+  .box__photo { filter: hue-rotate(var(--hue-dumpster)); }
+  .box__prices { margin: 0; display: flex; flex-direction: column; justify-content: center; gap: 5px; font-size: 1.4rem; }
+  .box__prices div { display: flex; gap: 5px; }
+  .box__prices dt { font-weight: 700; }
+  .box__prices dd { margin: 0; }
+  @media (max-width: 767px) { .box { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+  @media (max-width: 479px) { .box__side { padding: 5px; } .box__prices { font-size: 1.3rem; } }
+</style>

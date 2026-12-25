@@ -1,0 +1,22 @@
+// Price admin for all eight websites. Secret (never in this file): ADMIN_PASSWORD
+{
+  "name": "dumpster-price-admin",
+  "account_id": "2db90d096d00b8ac873e13f5dce08fdc",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-24",
+  "assets": {
+    "directory": "public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "dumpster-prices",
+      // Replaced with the real ID when the database is created at go-live, then run: node scripts/make-wrangler.mjs
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "../migrations"
+    }
+  ],
+  "observability": { "enabled": true }
+}

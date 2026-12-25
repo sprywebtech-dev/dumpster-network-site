@@ -1,0 +1,72 @@
+---
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import favicon from '@site/images/favicon.png?url&no-inline';
+import touchIcon from '@site/images/apple-touch-icon.png?url&no-inline';
+import Header from '../components/Header.astro';
+import CityNav from '../components/CityNav.astro';
+import Footer from '../components/Footer.astro';
+import { site, image } from '../lib/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** City pages have the section menu instead of the sticky header. */
+  city?: boolean;
+  noindex?: boolean;
+  bare?: boolean;
+  schema?: Record<string, unknown>[];
+}
+const { title, description, city = false, noindex = false, schema = [] } = Astro.props;
+const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site).href;
+const share = await getImage({ src: image(site.images.slides[0]), width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const { look } = site;
+const vars = {
+  '--brand': look.brand,
+  '--link': look.link ?? '#2E6BDA',
+  '--step': look.stepColor ?? look.brand,
+  '--badge': look.badge,
+  '--hue-dumpster': `${look.hueDumpster}deg`,
+  '--hue-truck': `${look.hueTruck}deg`,
+  '--hue-service': `${look.hueService}deg`,
+};
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': `${Astro.site}#website`, url: Astro.site!.href, name: site.name, publisher: { '@id': `${Astro.site}#business` } },
+    { '@type': 'LocalBusiness', '@id': `${Astro.site}#business`, name: site.name, url: Astro.site!.href, telephone: `+1-${site.phone}`, image: new URL(share.src, Astro.site).href, sameAs: [site.facebook], areaServed: site.heroServing.replace(/^Serving /, ''), paymentAccepted: 'Visa, MasterCard' },
+    ...schema,
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en" style={vars}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href={favicon} type="image/png" />
+    <link rel="apple-touch-icon" href={touchIcon} />
+    <link rel="preload" href="/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/roboto.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content={look.brand} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(share.src, Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header sticky={!city} />
+    {city && <CityNav />}
+    <main id="main"><slot /></main>
+    <Footer />
+  </body>
+</html>

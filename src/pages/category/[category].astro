@@ -1,0 +1,18 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import BlogList from '../../components/BlogList.astro';
+import { getPosts, site } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return [...new Set(posts.map((post) => post.data.category))].map((category) => {
+    const list = posts.filter((post) => post.data.category === category);
+    return { params: { category }, props: { list, name: list[0].data.categoryName } };
+  });
+}
+const { list, name } = Astro.props;
+---
+
+<BlogLayout title={`${name} – ${site.shortName}`} description={`${name} articles from ${site.name}. Call ${site.phone}.`} heading="Blog">
+  <BlogList posts={list} />
+</BlogLayout>

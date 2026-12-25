@@ -1,0 +1,31 @@
+---
+import Icon from './Icon.astro';
+import { getCities, cityUrl, site } from '../lib/site';
+const cities = await getCities();
+---
+
+<section class="section">
+  <div class="wrap cities">
+    <h2 class="cities__title">Choose Your City</h2>
+    <div class="cities__arrow"><Icon name="arrow" size="40px" /></div>
+    <ul class:list={['cities__grid', { 'cities__grid--stack': site.stackCitiesOnPhones }]}>
+      {cities.map((city) => <li><a href={cityUrl(city)}>{city.data.label}</a></li>)}
+      <li><a href="/blog/">Blog</a></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .cities { padding-bottom: 40px; text-align: center; }
+  .cities__title { margin: 0 0 15px; }
+  .cities__arrow { display: flex; justify-content: center; margin-bottom: 20px; color: var(--brand); animation: drop 0.8s ease both; }
+  @keyframes drop { from { transform: translateY(-50px); opacity: 0; } }
+  .cities__grid { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .cities__grid li { padding: 5px; }
+  .cities__grid a { display: block; padding: 14px 24px; border: 2px solid var(--brand); border-radius: 4px; background: var(--brand); color: #fff; font-size: 1.24rem; font-weight: 600; line-height: 1; transition: 0.3s ease-in-out; }
+  .cities__grid a:hover { background: #fff; color: var(--brand); }
+  @media (max-width: 767px) { .cities__grid a { padding-inline: 4px; } }
+  @media (max-width: 767px) { .cities__grid--stack { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 479px) { .cities__grid--stack { grid-template-columns: minmax(0, 1fr); } }
+  @media (prefers-reduced-motion: reduce) { .cities__arrow { animation: none; } }
+</style>

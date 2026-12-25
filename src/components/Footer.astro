@@ -1,0 +1,30 @@
+---
+import { site } from '../lib/site';
+---
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <p class="footer__name">{site.name}</p>
+    <p class="footer__phone">{site.phone}</p>
+    <p class="footer__copy">
+      <span>Copyright © <span data-current-year>{new Date().getFullYear()}</span></span>
+      <span>{site.name} All Rights Reserved</span>
+    </p>
+    <p class="footer__credit">website by <a href="https://sprywebtech.com">Spry Web Tech</a></p>
+  </div>
+</footer>
+<script is:inline>
+  // The year is set at build time; this keeps it current between rebuilds.
+  document.querySelectorAll('[data-current-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
+</script>
+
+<style>
+  .footer { background: var(--brand); color: #fff; }
+  .footer__inner { display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+  .footer p { margin: 0; }
+  .footer__name, .footer__phone { font: 600 1.4rem/1.4 var(--font-heading); text-transform: uppercase; }
+  .footer__copy { display: flex; gap: 4px; font-family: var(--font-heading); text-transform: uppercase; }
+  .footer__credit, .footer__credit a { color: #d1d1d1; }
+  @media (max-width: 767px) { .footer__copy { flex-direction: column; align-items: center; } }
+  @media (max-width: 479px) { .footer__name { font-size: 1.1rem; } }
+</style>

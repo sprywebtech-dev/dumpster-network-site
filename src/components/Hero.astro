@@ -1,0 +1,75 @@
+---
+import { Image } from 'astro:assets';
+import { site, tel, image } from '../lib/site';
+
+/** Slideshow with the name and phone number. On city pages the h1 is the "Large Dumpster Rentals / City" lines. */
+interface Props { place: string; city?: boolean }
+const { place, city = false } = Astro.props;
+const Name = city ? 'p' : 'h1';
+const Lines = city ? 'h1' : 'div';
+const Tagline = city ? 'span' : 'h2';
+const darkBlue = site.key === 'bettendorf' && !city;
+---
+
+<section class:list={['hero', { 'hero--blue': darkBlue }]}>
+  <div class="hero__slides" data-slides aria-hidden="true">
+    {
+      site.images.slides.map((file, i) => (
+        <Image
+          class:list={['hero__slide', { 'is-active': i === 0 }]}
+          src={image(file)}
+          alt=""
+          widths={[640, 1024, 1600, 2200]}
+          sizes="100vw"
+          quality={75}
+          loading={i === 0 ? 'eager' : 'lazy'}
+          fetchpriority={i === 0 ? 'high' : 'low'}
+        />
+      ))
+    }
+  </div>
+  <div class="wrap hero__text">
+    <Name class="hero__name">{site.name}</Name>
+    <a class="hero__phone" href={tel}>{site.phone}</a>
+    <Lines class="hero__lines">
+      <Tagline class="hero__tagline">{site.heroTagline}</Tagline>
+      {' '}
+      {place && <span class="hero__place">{place}</span>}
+    </Lines>
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; overflow: hidden; background: #222; }
+  .hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: #000; opacity: 0.3; }
+  .hero--blue::before { background: #181931; opacity: 0.6; }
+  .hero__slides, .hero__slide { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero__slide { object-fit: cover; opacity: 0; transform: scale(1); transform-origin: 0 100%; transition: opacity 2s, transform 5s ease-in; }
+  .hero__slide.is-active { opacity: 1; }
+  .hero__slide.is-zoomed { transform: scale(1.08); }
+  .hero__text { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; padding-top: 100px; padding-bottom: 100px; text-align: center; }
+  .hero__name { margin: 0; color: #fff; font: 600 2.5rem/1.2 var(--font-heading); text-transform: uppercase; text-shadow: 2px 2px 6px #00000070; }
+  .hero__phone { color: var(--yellow); font-size: 4rem; font-weight: 700; line-height: 1.4; text-shadow: 2px 2px 6px #0000009e; }
+  .hero__lines { margin: 0; font: inherit; text-transform: none; }
+  .hero__tagline { display: block; margin: 0 0 14px; color: #fff; font: 600 var(--h3)/1.2 var(--font-heading); text-transform: uppercase; text-shadow: 2px 2px 6px #00000070; }
+  .hero__place { display: block; color: #fff; font: 600 1.8rem/1.4 var(--font-body); text-transform: uppercase; text-shadow: 2px 2px 6px #00000070; }
+  @media (max-width: 1023px) { .hero__text { padding-top: 60px; padding-bottom: 60px; } .hero__name { font-size: 2rem; } }
+  @media (max-width: 767px) { .hero__phone { font-size: 3rem; } .hero__tagline, .hero__place { font-size: 1.5rem; } }
+  @media (prefers-reduced-motion: reduce) { .hero__slide { transition: none; } }
+</style>
+
+<script>
+  const slides = [...document.querySelectorAll<HTMLElement>('[data-slides] .hero__slide')];
+  if (slides.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let current = 0;
+    slides[0].classList.add('is-zoomed');
+    setInterval(() => {
+      if (document.hidden) return;
+      const previous = slides[current];
+      current = (current + 1) % slides.length;
+      slides[current].classList.add('is-active', 'is-zoomed');
+      previous.classList.remove('is-active');
+      setTimeout(() => previous.classList.remove('is-zoomed'), 2000); // zooms back once it is hidden
+    }, 7500);
+  }
+</script>

@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import { site, image } from '../lib/site';
+
+interface Props { serving: string; city?: boolean }
+const { serving, city = false } = Astro.props;
+const [dumpster, junk] = (city && site.images.servicesCity) || site.images.services;
+---
+
+<section class:list={['section', 'section--grey', 'services', { 'services--tint': city && site.look.hueService }]}>
+  <div class="wrap">
+    <h2 class="section-title">Junk Removal and Dumpster Rental</h2>
+    <div class="services__grid">
+      <figure class="services__item">
+        <Image class="services__photo services__photo--dumpster" src={image(dumpster.file)} alt={dumpster.alt} height={435} />
+        <figcaption>Dumpster Rentals</figcaption>
+      </figure>
+      <div class="services__middle">
+        <p class="services__serving">{serving}</p>
+        <p class="services__phone"><span data-underline>{site.phone}</span></p>
+      </div>
+      <figure class="services__item">
+        <Image class="services__photo services__photo--junk" src={image(junk.file)} alt={junk.alt} height={400} />
+        <figcaption>Junk Removal</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .services__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 50px; }
+  .services__item { margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 15px; text-align: center; }
+  .services__item figcaption { color: var(--heading); font-weight: 500; text-transform: uppercase; }
+  .services__photo { width: auto; height: 200px; }
+  .services__photo--dumpster { align-self: flex-end; }
+  .services--tint .services__photo { filter: hue-rotate(var(--hue-service)); }
+  .services__middle { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .services__serving { margin: 0; font-size: 1.8rem; font-weight: 600; line-height: 1.4; text-transform: uppercase; }
+  .services__phone { margin: 0; color: var(--heading); font: 600 var(--h1)/1.2 var(--font-heading); white-space: nowrap; }
+  @media (max-width: 1023px) {
+    .services__grid { gap: 20px; }
+    .services__photo--dumpster { height: 140px; }
+    .services__photo--junk { height: 124px; }
+    .services__serving { font-size: 1.1rem; }
+    .services__phone { font-size: 1.8rem; }
+  }
+  @media (max-width: 767px) { .services { display: none; } }
+</style>
+
+<script>
+  import { annotate } from 'rough-notation';
+  // Hand-drawn red line under the phone number, drawn when it scrolls into view.
+  const observer = new IntersectionObserver((entries) => {
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      annotate(target as HTMLElement, { type: 'underline', color: '#DA2E2E', strokeWidth: 8, iterations: 4, animationDuration: 3000, multiline: true }).show();
+    }
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-underline]').forEach((el) => observer.observe(el));
+</script>

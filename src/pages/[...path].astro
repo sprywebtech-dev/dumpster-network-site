@@ -1,0 +1,25 @@
+---
+// Blog posts at their original addresses: /<post>/, or /<category>/<post>/ on Moline.
+import { render } from 'astro:content';
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { getPosts, postPath } from '../lib/site';
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { path: postPath(post) }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const schema = [{
+  '@type': 'BlogPosting', headline: post.data.title, description: post.data.description, datePublished: post.data.date.toISOString().slice(0, 10),
+  mainEntityOfPage: new URL(`/${postPath(post)}/`, Astro.site).href, author: { '@id': `${Astro.site}#business` }, publisher: { '@id': `${Astro.site}#business` },
+}];
+---
+
+<BlogLayout title={post.data.seoTitle} description={post.data.description} heading={post.data.title} schema={schema} post>
+  <div class="post-text prose"><Content /></div>
+</BlogLayout>
+
+<style>
+  .post-text :global(h2) { font-size: 1.4rem; }
+  .post-text :global(h3) { font-size: 1.2rem; }
+</style>

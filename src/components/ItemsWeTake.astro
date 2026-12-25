@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../lib/site';
+const columns = [
+  ['Electronics', 'Televisions', 'Computers', 'Printers', 'Monitors & Screens', 'Appliances', 'Refrigerators'],
+  ['Carpeting', 'Mattresses', 'Furniture', 'Yard Waste', 'Hot Tubs', 'Bicycles', 'Tires'],
+  ['General Rubbish', 'Trash', 'Garbage & Refuse', 'Scrap Metal', 'Construction Waste'],
+];
+---
+
+<section class="section section--grey" id="what-we-take">
+  <div class="wrap">
+    <h2 class="section-title">Items we take</h2>
+    <div class:list={['items', { 'items--wide': site.itemsStackAt < 1000 }]}>
+      {columns.map((items) => <ul>{items.map((item) => <li><Icon name="check" size="1.2rem" />{item}</li>)}</ul>)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .items { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .items ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 16px; }
+  .items li { display: flex; align-items: center; gap: 8px; font-size: 1.2rem; font-weight: 500; }
+  .items :global(.icon) { color: var(--brand); }
+  @media (max-width: 1119px) { .items:not(.items--wide) { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 767px) { .items.items--wide { grid-template-columns: minmax(0, 1fr); } }
+</style>

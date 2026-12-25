@@ -1,0 +1,179 @@
+{
+  "key": "moline",
+  "domain": "dumpsterrentalmoline.com",
+  "shortName": "Moline",
+  "name": "Large Dumpster Rentals Moline",
+  "phone": "309-948-2340",
+  "facebook": "https://www.facebook.com/profile.php?id=61556071760585",
+  "heroTagline": "Large Dumpster Rentals",
+  "heroServing": "Serving Moline, IL",
+  "serving": "Serving Moline, IL and The Quad Cities",
+  "look": {
+    "brand": "#981010",
+    "hueDumpster": 0,
+    "hueTruck": 260,
+    "hueService": 0,
+    "badge": "#FF0A00"
+  },
+  "postUrlHasCategory": true,
+  "images": {
+    "cards": {
+      "file": "visa-mastercard.webp",
+      "alt": "Visa and MasterCard accepted"
+    },
+    "slides": [
+      "slide-1.jpg",
+      "slide-2.jpg",
+      "slide-3.jpg",
+      "slide-4.jpg"
+    ],
+    "services": [
+      {
+        "file": "dumpster-rentals.jpg",
+        "alt": "Roll Off Dumpster Graphic"
+      },
+      {
+        "file": "junk-removal.jpg",
+        "alt": "Green Garbage Truck"
+      }
+    ],
+    "servicesCity": null
+  },
+  "dumpsters": [
+    {
+      "size": 10,
+      "heading": "10 Cubic Yard Dumpster",
+      "dimensions": "Length 12' – Width 8' – Height 3'",
+      "image": {
+        "file": "dumpster-10-yard.jpg",
+        "alt": "10 cubic yard dumpster"
+      }
+    },
+    {
+      "size": 20,
+      "heading": "20 Cubic Yard Dumpster",
+      "dimensions": "Length 20' – Width 8' – Height 4'",
+      "image": {
+        "file": "dumpster-20-yard.jpg",
+        "alt": "20 cubic yard dumpster"
+      }
+    },
+    {
+      "size": 30,
+      "heading": "30 Cubic Yard Dumpster",
+      "dimensions": "Length 22' – Width 8' – Height 6'",
+      "image": {
+        "file": "dumpster-30-yard.jpg",
+        "alt": "30 cubic yard dumpster"
+      }
+    }
+  ],
+  "trucks": [
+    {
+      "yards": 1,
+      "label": "1/10 Truck – 1 cubic yard",
+      "image": {
+        "file": "truck-1.png",
+        "alt": "Truck filled 1/10"
+      }
+    },
+    {
+      "yards": 2,
+      "label": "2/10 Truck – 2 cubic yards",
+      "image": {
+        "file": "truck-2.png",
+        "alt": "Truck filled 2/10"
+      }
+    },
+    {
+      "yards": 3,
+      "label": "3/10 Truck – 3 cubic yards",
+      "image": {
+        "file": "truck-3.png",
+        "alt": "Truck filled 3/10"
+      }
+    },
+    {
+      "yards": 4,
+      "label": "4/10 Truck – 4 cubic yards",
+      "image": {
+        "file": "truck-4.png",
+        "alt": "Truck filled 4/10"
+      }
+    },
+    {
+      "yards": 5,
+      "label": "5/10 Truck – 5 cubic yards",
+      "image": {
+        "file": "truck-5.png",
+        "alt": "Truck filled 5/10"
+      }
+    },
+    {
+      "yards": 6,
+      "label": "6/10 Truck – 6 cubic yards",
+      "image": {
+        "file": "truck-6.png",
+        "alt": "Truck filled 6/10"
+      }
+    },
+    {
+      "yards": 7,
+      "label": "7/10 Truck – 7 cubic yards",
+      "image": {
+        "file": "truck-7.png",
+        "alt": "Truck filled 7/10"
+      }
+    },
+    {
+      "yards": 8,
+      "label": "8/10 Truck – 8 cubic yards",
+      "image": {
+        "file": "truck-8.png",
+        "alt": "Truck filled 8/10"
+      }
+    },
+    {
+      "yards": 9,
+      "label": "9/10 Truck – 9 cubic yards",
+      "image": {
+        "file": "truck-9.png",
+        "alt": "Truck filled 9/10"
+      }
+    },
+    {
+      "yards": 10,
+      "label": "10/10 Truck – 10 cubic yards",
+      "image": {
+        "file": "truck-10.png",
+        "alt": "Truck filled 10/10"
+      }
+    }
+  ],
+  "waste": [
+    {
+      "field": "commercial",
+      "heading": "Commercial Waste Collection",
+      "note": "2 through 8 Cubic Yard Containers Available",
+      "rateLabel": "Monthly Rate:",
+      "image": {
+        "file": "waste-commercial.jpg",
+        "alt": "Commercial garbage dumpster"
+      }
+    },
+    {
+      "field": "residential",
+      "heading": "RESIDENTIAL GARBAGE COLLECTION",
+      "note": "90 Gal. Residential Containers Available",
+      "rateLabel": "Rate:",
+      "image": {
+        "file": "waste-residential.webp",
+        "alt": "Residential garbage can"
+      }
+    }
+  ],
+  "homeTitle": "Large Dumpster Rentals Moline",
+  "homeDescription": "Large Dumpster Rentals Moline 309-948-2340 Large Dumpster Rentals Serving Moline, IL Junk Removal and Dumpster Rental Dumpster Rentals Serving Moline, IL And…",
+  "itemsStackAt": 767,
+  "stackCitiesOnPhones": true
+}

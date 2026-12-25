@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { site, tel, image, getCities, cityUrl } from '../lib/site';
+const cities = await getCities();
+---
+
+<aside class="sidebar">
+  <div class="sidebar__box">
+    <h2>{site.name}</h2>
+    <a class="sidebar__phone" href={tel}>{site.phone}</a>
+    <Image src={image(site.images.cards.file)} alt={site.images.cards.alt} />
+  </div>
+  <div class="sidebar__box">
+    <h2 class="sidebar__pick">Pick A Location</h2>
+    <ul>{cities.map((city) => <li><a href={cityUrl(city)}><Icon name="pin" size="24px" />{city.data.label}</a></li>)}</ul>
+  </div>
+</aside>
+
+<style>
+  .sidebar { display: flex; flex-direction: column; gap: 30px; }
+  .sidebar__box { padding: 20px; background: var(--brand); box-shadow: 0 0 12px 6px #00000036; }
+  .sidebar h2 { margin: 0 0 10px; color: #fff; font-size: 1.4rem; }
+  .sidebar h2.sidebar__pick { margin-bottom: 30px; }
+  .sidebar__phone { display: block; margin-bottom: 10px; color: var(--yellow); font: 700 2.2rem/1.4 var(--font-heading); }
+  .sidebar ul { margin: 0; padding: 0 0 0 20px; list-style: none; }
+  .sidebar li { padding: 5px 0; }
+  .sidebar li + li { margin-top: 2px; }
+  .sidebar li a { display: flex; align-items: center; gap: 10px; color: #fff; font-size: 1.2rem; }
+  .sidebar li a:hover { text-decoration: underline; }
+  .sidebar li :global(.icon) { color: #fffb00; }
+</style>

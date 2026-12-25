@@ -1,0 +1,28 @@
+---
+import { site } from '../lib/site';
+const steps = [`You Call <br>${site.phone}`, 'You pick a date and time.', 'We call you 30 minutes before arrival.', 'If you agree to our prices we take your junk.'];
+---
+
+<section class="section" id="how-it-works">
+  <div class="wrap">
+    <h2 class="section-title">How our Junk Removal Service Works</h2>
+    <ol class="steps">
+      {steps.map((step, i) => <li><span class="steps__number" aria-hidden="true">{i + 1}</span><p set:html={step} /></li>)}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .steps { margin: 0 auto; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+  .steps li { position: relative; min-height: 150px; display: flex; align-items: center; justify-content: center; background: var(--step); color: #fff; font-size: 1.4rem; text-align: center; }
+  .steps p { max-width: 175px; margin: 0; }
+  .steps__number { position: absolute; left: -28px; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border: 5px solid #fff; border-radius: 50%; background: var(--badge); font-size: 3rem; line-height: 1; }
+  @media (max-width: 1023px) { .steps { max-width: 600px; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 767px) {
+    .steps { gap: 1rem; }
+    .steps li { font-size: 1.2rem; }
+    .steps li:nth-child(2) p { max-width: 160px; }
+    .steps__number { top: -13px; left: -15px; width: 50px; height: 50px; font-size: 1.5rem; }
+  }
+  @media (max-width: 479px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+</style>

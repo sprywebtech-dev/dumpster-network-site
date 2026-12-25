@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Dumpster Prices</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="icon" href="data:," />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <main id="login" class="login" hidden>
+      <form id="login-form">
+        <h1>Dumpster Prices</h1>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required />
+        <p class="error" id="login-error" role="alert"></p>
+        <button class="primary">Sign in</button>
+      </form>
+    </main>
+
+    <div id="app" hidden>
+      <header class="top">
+        <strong>Dumpster Prices</strong>
+        <nav>
+          <button type="button" id="show-prices" aria-current="page">Prices</button>
+          <button type="button" id="show-changes">Recent changes</button>
+          <button type="button" id="logout">Sign out</button>
+        </nav>
+      </header>
+
+      <div class="layout" id="prices-view">
+        <section class="pick" aria-label="Choose a page">
+          <label for="site">1. Website</label>
+          <select id="site"></select>
+          <h2 id="city-heading">2. City</h2>
+          <label class="phone-only" for="city-select">City</label>
+          <div class="phone-only city-row">
+            <select id="city-select"></select>
+            <a class="view" id="page-link" target="_blank" rel="noopener">View page ↗</a>
+          </div>
+          <ul id="cities" aria-labelledby="city-heading"></ul>
+        </section>
+
+        <form class="editor" id="editor" autocomplete="off">
+          <div class="editor__head">
+            <div>
+              <h1 id="page-title"></h1>
+              <p id="page-site"></p>
+            </div>
+          </div>
+          <p class="hint">Each box holds the full text shown on the website, and nothing is added to it. Type whatever you want customers to see, for example <b>$375 for 7 day rental or $425 for 14 day rental</b>. An empty box shows <b>Call</b>.</p>
+          <div id="fields"></div>
+
+          <details class="copy" id="copy">
+            <summary>Use these changes on other pages too</summary>
+            <p>Only the prices you just changed are copied. Everything else on those pages stays the same.</p>
+            <div id="copy-lists"></div>
+          </details>
+
+          <div class="save" id="save-bar">
+            <p id="status" role="status"></p>
+            <button type="button" id="discard">Undo</button>
+            <button class="primary" id="save">Save prices</button>
+          </div>
+        </form>
+      </div>
+
+      <section class="changes" id="changes-view" hidden>
+        <h1>Recent changes</h1>
+        <p class="hint">The last 100 price changes. "Put back" returns that price to what it was before.</p>
+        <p class="error" id="changes-error" role="alert"></p>
+        <div class="table"><table>
+          <thead><tr><th>When</th><th>Website</th><th>City</th><th>Price</th><th>Was</th><th>Changed to</th><th></th></tr></thead>
+          <tbody id="changes"></tbody>
+        </table></div>
+      </section>
+    </div>
+
+    <dialog id="unsaved">
+      <p>You have changes on this page that are not saved.</p>
+      <div><button type="button" value="stay" class="primary">Keep editing</button><button type="button" value="discard">Leave without saving</button></div>
+    </dialog>
+  </body>
+</html>

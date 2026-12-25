@@ -1,0 +1,48 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import Services from '../../components/Services.astro';
+import DumpsterPrices from '../../components/DumpsterPrices.astro';
+import JunkPrices from '../../components/JunkPrices.astro';
+import HowItWorks from '../../components/HowItWorks.astro';
+import ItemsWeTake from '../../components/ItemsWeTake.astro';
+import WasteCollection from '../../components/WasteCollection.astro';
+import { getCities, cityUrl, site } from '../../lib/site';
+
+export async function getStaticPaths() {
+  return (await getCities()).map((city) => ({ params: { city: city.id }, props: { city } }));
+}
+const { city } = Astro.props;
+const { Content } = await render(city);
+const url = new URL(cityUrl(city), Astro.site).href;
+const schema = [
+  { '@type': 'Service', name: `Dumpster rental and junk removal in ${city.data.label}`, serviceType: 'Dumpster rental and junk removal', url, provider: { '@id': `${Astro.site}#business` }, areaServed: city.data.label },
+  { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: site.name, item: Astro.site!.href },
+    { '@type': 'ListItem', position: 2, name: city.data.label, item: url },
+  ] },
+];
+---
+
+<BaseLayout title={city.data.seoTitle} description={city.data.description} schema={schema} city>
+  <Hero place={city.data.heroCity} city />
+  <Services serving={city.data.serving} city />
+  <DumpsterPrices city={city.id} />
+  <JunkPrices city={city.id} />
+  <HowItWorks />
+  <ItemsWeTake />
+  <WasteCollection city={city.id} />
+  {
+    city.body?.trim() && (
+      <section class:list={['section', { 'section--grey': site.waste }]}>
+        <div class="wrap wrap--narrow city-text prose"><Content /></div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .city-text :global(h2) { font-size: 1.4rem; }
+  .city-text :global(h3) { font-size: 1.3rem; }
+</style>

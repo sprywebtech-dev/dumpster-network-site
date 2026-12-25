@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../lib/site';
+---
+
+<BaseLayout title={`Page not found – ${site.shortName}`} noindex>
+  <div class="wrap missing">
+    <h1>404</h1>
+    <p>not found</p>
+    <Icon name="sad" size="60px" />
+    <p><a href="/">Go to the home page</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .missing { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .missing h1 { margin: 0; }
+</style>

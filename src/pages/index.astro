@@ -1,0 +1,24 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Services from '../components/Services.astro';
+import CityGrid from '../components/CityGrid.astro';
+import { site } from '../lib/site';
+const { Content } = await render((await getEntry('home', 'home'))!);
+---
+
+<BaseLayout title={site.homeTitle} description={site.homeDescription}>
+  <Hero place={site.heroServing} />
+  <Services serving={site.serving} />
+  <CityGrid />
+  <section class="section">
+    <div class="wrap wrap--narrow home-text prose"><Content /></div>
+  </section>
+</BaseLayout>
+
+<style>
+  .home-text { padding-top: 40px; line-height: 1.5; }
+  .home-text :global(h2) { font-size: 1.8rem; }
+  .home-text :global(h3) { font-size: 1.4rem; }
+</style>

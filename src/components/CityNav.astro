@@ -1,0 +1,22 @@
+---
+import { site } from '../lib/site';
+const links = [
+  ['Dumpster Rental', '#dumpster-rental'],
+  ['Junk Removal', '#junk-removal'],
+  ['How It Works', '#how-it-works'],
+  ['What We Take', '#what-we-take'],
+  ...(site.waste ? [['Waste Collection', '#waste-collection']] : []),
+];
+---
+
+<nav class="city-nav" aria-label="On this page">
+  {links.map(([label, href]) => <a href={href}>{label}</a>)}
+</nav>
+
+<style>
+  .city-nav { position: sticky; top: 0; z-index: 10; display: flex; justify-content: center; align-items: center; gap: 0; padding: 0.6rem var(--gutter); background: #fff; box-shadow: 0 5px 12px 6px #0000000d; }
+  .city-nav a { padding: 8px 16px; border: 1px solid transparent; border-radius: 3px; color: var(--heading); font-weight: 600; line-height: 1; text-align: center; text-transform: uppercase; transition: 0.3s ease-in-out; }
+  .city-nav a:hover { background: var(--brand); color: #fff; }
+  @media (max-width: 767px) { .city-nav a { font-size: 0.8rem; } }
+  @media (max-width: 479px) { .city-nav { gap: 6px; padding-inline: 8px; } .city-nav a { padding: 5px; } }
+</style>

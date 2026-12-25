@@ -1,0 +1,21 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Sidebar from '../components/Sidebar.astro';
+interface Props { title: string; description?: string; heading: string; post?: boolean; schema?: Record<string, unknown>[] }
+const { title, description, heading, post = false, schema } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <div class="wrap"><h1 class:list={['blog-title', { 'blog-title--post': post }]}>{heading}</h1></div>
+  <div class="wrap blog">
+    <div class="blog__main"><slot /></div>
+    <Sidebar />
+  </div>
+</BaseLayout>
+
+<style>
+  .blog-title { margin: 0; }
+  .blog-title--post { font-size: 2rem; }
+  .blog { display: grid; grid-template-columns: calc(70% - 16px) calc(30% - 16px); gap: 32px; align-items: start; }
+  @media (max-width: 1119px) { .blog { grid-template-columns: minmax(0, 1fr); } }
+</style>

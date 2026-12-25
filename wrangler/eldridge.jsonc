@@ -1,0 +1,17 @@
+// dumpsterrentaleldridgeia.com: made by scripts/make-wrangler.mjs, change it there.
+{
+  "name": "dumpsterrentaleldridgeia",
+  "account_id": "2db90d096d00b8ac873e13f5dce08fdc",
+  "main": "../worker/site.js",
+  "compatibility_date": "2026-12-24",
+  "assets": {
+    "directory": "../dist/eldridge",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "force-trailing-slash",
+    "run_worker_first": ["/service-city/*"]
+  },
+  "vars": { "SITE": "eldridge" },
+  "d1_databases": [{ "binding": "DB", "database_name": "dumpster-prices", "database_id": "00000000-0000-0000-0000-000000000000" }],
+  "observability": { "enabled": true }
+}

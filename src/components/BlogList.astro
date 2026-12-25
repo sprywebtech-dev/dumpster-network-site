@@ -1,0 +1,29 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, postPath } from '../lib/site';
+interface Props { posts: CollectionEntry<'posts'>[] }
+const { posts } = Astro.props;
+---
+
+<div class="posts">
+  {
+    posts.map((post) => (
+      <article class="post-card">
+        <h2><a href={`/${postPath(post)}/`}>{post.data.title}</a></h2>
+        <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
+        <p>{post.data.excerpt}</p>
+        <a class="post-card__more" href={`/${postPath(post)}/`} aria-label={`Read more about ${post.data.title}`}>Read more</a>
+      </article>
+    ))
+  }
+</div>
+
+<style>
+  .posts { display: flex; flex-direction: column; gap: 20px; }
+  .post-card { padding: 20px; border-radius: 4px; box-shadow: 2px 4px 20px 0 #0000000f; }
+  .post-card h2 { margin: 0 0 20px; font-size: 1.25em; }
+  .post-card h2 a { color: inherit; }
+  .post-card time { display: block; margin-bottom: 15px; font-size: 0.8125em; }
+  .post-card p { margin: 0 0 20px; font-size: 0.875em; line-height: 1.4; }
+  .post-card__more { display: inline-block; padding: 8px 16px; border: 1px solid transparent; border-radius: 3px; background: var(--brand); color: #fff; font-weight: 500; line-height: 1; }
+</style>

@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import { site, image, price } from '../lib/site';
+const { city } = Astro.props as { city: string };
+---
+
+<section class="section section--grey" id="junk-removal">
+  <div class="wrap">
+    <h2 class="section-title junk__title">Junk Removal</h2>
+    <p class="junk__intro">Up Front Estimates</p>
+    <hr class="junk__line" />
+    <ul class="junk__grid">
+      {
+        site.trucks.map((truck) => (
+          <li>
+            <Image class="junk__truck" src={image(truck.image.file)} alt={truck.image.alt} />
+            <p><strong>{truck.label}</strong></p>
+            <p><strong>Starting At:</strong> <span data-price={`junk_${truck.yards}`}>{price(city, `junk_${truck.yards}`)}</span></p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="junk__book"><strong>Book Now!</strong> Call: <b>{site.phone}</b></p>
+    <p class="junk__note">Actual prices will vary based on type and weight of waste, location of waste, city, etc. Final prices will be given to customers upon arrival of junk removal crew.</p>
+  </div>
+</section>
+
+<style>
+  .junk__title { margin-bottom: 10px; }
+  .junk__intro { margin: 0 0 40px; font: 500 1.2rem/1.4 var(--font-heading); text-align: center; text-transform: uppercase; }
+  .junk__line { display: none; }
+  .junk__grid { margin: 0 0 30px; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 32px; font: 1.2rem/1.4 var(--font-heading); text-align: center; text-transform: uppercase; }
+  .junk__grid li { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .junk__grid li:last-child:nth-child(3n + 1) { grid-column: 2; }
+  .junk__grid p { margin: 0; }
+  .junk__grid strong { font-weight: 600; }
+  .junk__truck { filter: hue-rotate(var(--hue-truck)); }
+  .junk__book { margin: 0 0 20px; font: 1.2rem/1.4 var(--font-heading); text-align: center; text-transform: uppercase; }
+  .junk__book b { margin-left: 5px; color: red; font-weight: 700; }
+  .junk__note { max-width: 800px; margin: 0 auto; text-align: center; }
+  @media (max-width: 1023px) { .junk__grid { font-size: 1rem; } }
+  @media (max-width: 767px) {
+    .junk__intro { margin-bottom: 0; }
+    .junk__line { display: block; width: 80%; margin: 1rem auto; border: 0; border-top: 0.1rem dashed var(--brand); }
+    .junk__grid { grid-template-columns: minmax(0, 1fr); }
+    .junk__grid li { padding-bottom: 30px; border-bottom: 1px solid #888; }
+    .junk__grid li:last-child:nth-child(3n + 1) { grid-column: 1; }
+  }
+  @media (max-width: 479px) { .junk__intro { font-size: 1rem; } }
+</style>
