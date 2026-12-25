@@ -12,6 +12,6 @@
     "run_worker_first": ["/service-city/*"]
   },
   "vars": { "SITE": "bettendorf" },
-  "d1_databases": [{ "binding": "DB", "database_name": "dumpster-prices", "database_id": "00000000-0000-0000-0000-000000000000" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "dumpster-prices", "database_id": "1fee51d7-a31b-49f7-9129-093114618ca9" }],
   "observability": { "enabled": true }
 }

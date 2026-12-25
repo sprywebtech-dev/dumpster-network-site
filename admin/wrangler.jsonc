@@ -13,8 +13,8 @@
     {
       "binding": "DB",
       "database_name": "dumpster-prices",
-      // Replaced with the real ID when the database is created at go-live, then run: node scripts/make-wrangler.mjs
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      // If this ever changes, run: node scripts/make-wrangler.mjs
+      "database_id": "1fee51d7-a31b-49f7-9129-093114618ca9",
       "migrations_dir": "../migrations"
     }
   ],
