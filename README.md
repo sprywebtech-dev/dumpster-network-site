@@ -24,7 +24,7 @@ The local admin password is in `admin/.dev.vars` (made on the first run, never c
 
 ## Prices
 
-The client changes prices in the price admin. Prices live in one database (`dumpster-prices`) and are filled into the city
+The client changes prices in the price admin, https://landrumsites.com. Prices live in one database (`dumpster-prices`) and are filled into the city
 pages when a visitor opens them, so a saved price shows at once without a rebuild. A missing or empty price shows "Call".
 Each admin box holds the full text customers see (up to 300 characters); the site adds no wording of its own.
 "Recent changes" lists the last 100 edits, each with a "Put back" button.

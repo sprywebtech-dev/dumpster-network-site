@@ -4,11 +4,6 @@
  */
 import catalog from './catalog.json';
 
-// Sites whose real domain already shows the new website. The others' "View page" links open their review address.
-// Add a site's key (such as 'bettendorf') here when its domain is switched.
-const LIVE_SITES = [];
-const siteUrl = ({ key, domain }) => LIVE_SITES.includes(key) ? `https://${domain}` : `https://${domain.replace('.com', '')}.sprywebtech.workers.dev`;
-
 const SESSION_DAYS = 30;
 const MAX_FAILURES = 8; // per IP address in 15 minutes
 const WINDOW = 15 * 60;
@@ -65,7 +60,7 @@ async function loadPrices(env) {
   const { results } = await env.DB.prepare('SELECT site, city, field, value FROM prices').all();
   const prices = {};
   for (const { site, city, field, value } of results) ((prices[site] ??= {})[city] ??= {})[field] = value;
-  const sites = catalog.map(({ port, ...site }) => ({ ...site, url: env.LOCAL_PREVIEW ? `http://localhost:${port}` : siteUrl(site) }));
+  const sites = catalog.map(({ port, ...site }) => ({ ...site, url: env.LOCAL_PREVIEW ? `http://localhost:${port}` : `https://${site.domain}` }));
   return json({ sites, prices });
 }
 

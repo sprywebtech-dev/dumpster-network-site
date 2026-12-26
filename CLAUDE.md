@@ -9,4 +9,5 @@ Converted from WordPress (Breakdance + ACF) in December 2026. Read `README.md` f
 - Page text quotes no dollar amounts, only "the prices on this page", so it cannot disagree with the admin.
 - The third dumpster box was headed "20 Cubic Yard" on the originals; it is the 30 yard (22 x 8 x 6 ft, confirmed by the user).
 - `src/sites/*/site.json` options (`postUrlHasCategory`, `stackCitiesOnPhones`, ...) record real differences between the originals.
-- **When a domain is switched to the new site**, add its key to `LIVE_SITES` in `admin/worker.js`, so the admin's "View page" links open the real domain.
+- **Live on the real domains since 2026-12-26.** Price admin: https://landrumsites.com. Each site has two custom domains (root and `www`), a www-to-root redirect rule and Always Use HTTPS, all set in Cloudflare, not in this repo.
+- The old WordPress network was at 154.13.94.225 (root A record; `www` was a CNAME to the root), in case a domain ever has to go back.
