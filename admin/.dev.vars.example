@@ -1,4 +1,8 @@
 # Copy to admin/.dev.vars for local testing (npm run preview makes one for you).
-# On Cloudflare, set ADMIN_PASSWORD as a secret on the dumpster-price-admin Worker; never set LOCAL_PREVIEW there.
+# On Cloudflare, set ADMIN_PASSWORD and TURNSTILE_SECRET as secrets on the dumpster-price-admin Worker; never set LOCAL_PREVIEW there.
 ADMIN_PASSWORD="at-least-12-characters"
 LOCAL_PREVIEW="1"
+# Cloudflare's public Turnstile test keys (always pass).
+TURNSTILE_SITEKEY="1x00000000000000000000AA"
+TURNSTILE_SECRET="1x0000000000000000000000000000000AA"
+TURNSTILE_HOSTNAMES="example.com"

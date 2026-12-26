@@ -1,6 +1,8 @@
 /**
  * Price admin: one sign-in, all eight websites. Static page in admin/public/, prices in the shared database.
  * Secret: ADMIN_PASSWORD (at least 12 characters). Changing it signs everyone out.
+ * Cloudflare Turnstile guards the sign-in once TURNSTILE_SITEKEY is set (wrangler.jsonc). It then needs the secret
+ * TURNSTILE_SECRET too: without it nobody can sign in.
  */
 import catalog from './catalog.json';
 
@@ -38,13 +40,41 @@ async function signedIn(request, env) {
 }
 const cookie = (value, maxAge) => `price_admin=${value}; Path=/; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Strict`;
 
+// Asks Cloudflare whether the visitor passed the check on the sign-in page. Any doubt counts as a no.
+async function passedTurnstile(token, ip, env) {
+  if (typeof token !== 'string' || !token || token.length > 2048) return false;
+  let result;
+  try {
+    const response = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token, remoteip: ip }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!response.ok) throw new Error(`siteverify ${response.status}`);
+    result = await response.json();
+  } catch (error) {
+    console.error('Turnstile could not be reached', error);
+    return false;
+  }
+  // Cloudflare's public test keys (local preview only) return no action, and "example.com" as the hostname.
+  const rightAction = result.action === 'login' || result.metadata?.result_with_testing_key === true;
+  const hostnames = (env.TURNSTILE_HOSTNAMES ?? '').split(',').map((name) => name.trim()).filter(Boolean);
+  if (result.success === true && rightAction && hostnames.includes(result.hostname)) return true;
+  console.warn('Turnstile said no', JSON.stringify({ errors: result['error-codes'], action: result.action, hostname: result.hostname }));
+  return false;
+}
+
 async function login(request, env) {
   const ip = request.headers.get('CF-Connecting-IP') ?? 'local';
   const now = Math.floor(Date.now() / 1000);
   const { failures } = await env.DB.prepare('SELECT COUNT(*) AS failures FROM login_failures WHERE ip = ? AND failed_at > ?').bind(ip, now - WINDOW).first();
   if (failures >= MAX_FAILURES) return json({ error: 'Too many tries. Please wait 15 minutes and try again.' }, 429);
 
-  const { password } = await request.json();
+  const { password, turnstile } = await request.json();
+  if (env.TURNSTILE_SITEKEY) {
+    if (!env.TURNSTILE_SECRET) return json({ error: 'The security check has not been set up yet.' }, 503);
+    if (!(await passedTurnstile(turnstile, ip, env))) return json({ error: 'The security check did not go through. Please try again.' }, 403);
+  }
   if (typeof password !== 'string' || !(await safeEqual(password, env.ADMIN_PASSWORD))) {
     await env.DB.batch([
       env.DB.prepare('INSERT INTO login_failures (ip, failed_at) VALUES (?, ?)').bind(ip, now),
@@ -108,6 +138,7 @@ export default {
         if (url.pathname === '/api/login') return await login(request, env);
         if (url.pathname === '/api/logout') return json({ ok: true }, 200, { 'Set-Cookie': cookie('', 0) });
       }
+      if (request.method === 'GET' && url.pathname === '/api/security-check') return json({ sitekey: env.TURNSTILE_SITEKEY || null });
       if (!(await signedIn(request, env))) return json({ error: 'Please sign in.' }, 401);
       const route = `${request.method} ${url.pathname}`;
       if (route === 'GET /api/prices') return await loadPrices(env);

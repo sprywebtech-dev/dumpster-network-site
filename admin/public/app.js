@@ -39,6 +39,29 @@ function showLogin() {
   $('app').hidden = true;
   $('login').hidden = false;
   $('password').focus();
+  showSecurityCheck();
+}
+
+// Cloudflare Turnstile. Each pass works for one try only, so it starts over after every sign-in attempt.
+let widget;
+let securityOn = false;
+async function showSecurityCheck() {
+  try {
+    if (widget !== undefined) return window.turnstile.reset(widget);
+    if (securityOn) return;
+    const { sitekey } = await (await fetch('/api/security-check')).json();
+    if (!sitekey || securityOn) return;
+    securityOn = true;
+    await new Promise((resolve, reject) => {
+      document.head.append(make('script', { src: 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit', onload: resolve, onerror: reject }));
+    });
+    widget = window.turnstile.render('#security-check', { sitekey, action: 'login', size: $('security-check').clientWidth < 300 ? 'compact' : 'flexible', theme: 'light', 'error-callback': securityFailed });
+  } catch {
+    securityFailed();
+  }
+}
+function securityFailed() {
+  $('login-error').textContent = 'The security check could not load. Please refresh the page, or turn off your ad blocker for this page.';
 }
 
 async function start() {
@@ -185,12 +208,19 @@ window.addEventListener('beforeunload', (event) => { if (!$('app').hidden && cit
 $('login-form').onsubmit = async (event) => {
   event.preventDefault();
   $('login-error').textContent = '';
+  const turnstile = widget === undefined ? undefined : window.turnstile.getResponse(widget);
+  if (securityOn && !turnstile) {
+    if (widget === undefined) securityFailed();
+    else $('login-error').textContent = 'Please finish the security check first.';
+    return;
+  }
   try {
-    await api('login', { password: $('password').value });
+    await api('login', { password: $('password').value, turnstile });
     $('password').value = '';
     await start();
   } catch (error) {
     $('login-error').textContent = error.message;
+    if (widget !== undefined) window.turnstile.reset(widget);
   }
 };
 $('logout').onclick = () => guard(async () => { await api('logout', {}); city = undefined; $('login-error').textContent = ''; showLogin(); });

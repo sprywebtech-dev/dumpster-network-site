@@ -1,4 +1,4 @@
-// Price admin for all eight websites. Secret (never in this file): ADMIN_PASSWORD
+// Price admin for all eight websites. Secrets (never in this file): ADMIN_PASSWORD, TURNSTILE_SECRET
 {
   "name": "dumpster-price-admin",
   "account_id": "2db90d096d00b8ac873e13f5dce08fdc",
@@ -18,5 +18,8 @@
       "migrations_dir": "../migrations"
     }
   ],
+  // Cloudflare Turnstile on the sign-in form. The site key is public; an empty one turns the check off.
+  // The matching secret is TURNSTILE_SECRET (never in this file).
+  "vars": { "TURNSTILE_SITEKEY": "0x4AAAAAAHCiHsQNKb_pUd2s", "TURNSTILE_HOSTNAMES": "landrumsites.com" },
   "observability": { "enabled": true }
 }

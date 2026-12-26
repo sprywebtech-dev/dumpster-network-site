@@ -42,6 +42,7 @@ admin lists it. Its prices show "Call" until they are set in the admin.
 ## How it runs on Cloudflare
 
 - `worker/site.js`: fills in prices on `/service-city/*`. The sites only read the database.
-- `admin/`: the price admin Worker (`dumpster-price-admin`), the only one that writes prices. Secret: `ADMIN_PASSWORD`.
+- `admin/`: the price admin Worker (`dumpster-price-admin`), the only one that writes prices. Secrets: `ADMIN_PASSWORD`
+  and `TURNSTILE_SECRET` (Cloudflare Turnstile on the sign-in form; its public site key is in `admin/wrangler.jsonc`).
 - `wrangler/<key>.jsonc`: settings for each site, written by `scripts/make-wrangler.mjs`.
 - `migrations/`: database tables (0001) and starting prices (0002).

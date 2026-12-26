@@ -9,8 +9,8 @@ process.chdir(new URL('..', import.meta.url).pathname.replace(/%20/g, ' '));
 const missing = sites.filter((site) => !fs.existsSync(`dist/${site.key}/index.html`));
 if (missing.length) { console.error('Run `npm run build` first.'); process.exit(1); }
 
-// A test password for this computer only (admin/.dev.vars is never committed).
-if (!fs.existsSync('admin/.dev.vars')) fs.writeFileSync('admin/.dev.vars', `ADMIN_PASSWORD="local-${crypto.randomBytes(6).toString('hex')}"\nLOCAL_PREVIEW="1"\n`);
+// A test password, and Cloudflare's public always-pass Turnstile test keys, for this computer only (admin/.dev.vars is never committed).
+if (!fs.existsSync('admin/.dev.vars')) fs.writeFileSync('admin/.dev.vars', `ADMIN_PASSWORD="local-${crypto.randomBytes(6).toString('hex')}"\nLOCAL_PREVIEW="1"\nTURNSTILE_SITEKEY="1x00000000000000000000AA"\nTURNSTILE_SECRET="1x0000000000000000000000000000000AA"\nTURNSTILE_HOSTNAMES="example.com"\n`);
 
 const env = { ...process.env, WRANGLER_HIDE_BANNER: 'true', WRANGLER_SEND_METRICS: 'false', CI: 'true' };
 const state = ['--persist-to', '.wrangler/state'];
