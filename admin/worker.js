@@ -126,9 +126,36 @@ async function recentChanges(env) {
   return json({ changes: results });
 }
 
+// iPhones and Safari only play a video that can be sent in parts, which static files on Cloudflare do not do.
+async function howToVideo(request, env) {
+  const range = request.headers.get('Range')?.match(/^bytes=(\d*)-(\d*)$/);
+  if (!range || !(range[1] || range[2])) {
+    const file = await env.ASSETS.fetch(request);
+    const response = new Response(file.body, file);
+    response.headers.set('Accept-Ranges', 'bytes');
+    return response;
+  }
+  const file = await env.ASSETS.fetch(new Request(request.url));
+  if (file.status !== 200) return file;
+  const bytes = await file.arrayBuffer();
+  const size = bytes.byteLength;
+  const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+  const end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+  const headers = new Headers(file.headers);
+  headers.delete('Content-Length');
+  headers.set('Accept-Ranges', 'bytes');
+  if (start > end) {
+    headers.set('Content-Range', `bytes */${size}`);
+    return new Response(null, { status: 416, headers });
+  }
+  headers.set('Content-Range', `bytes ${start}-${end}/${size}`);
+  return new Response(request.method === 'HEAD' ? null : bytes.slice(start, end + 1), { status: 206, headers });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === '/how-to.mp4') return howToVideo(request, env);
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
     if (!env.ADMIN_PASSWORD || env.ADMIN_PASSWORD.length < 12) return json({ error: 'The admin password has not been set up yet.' }, 503);
     try {
